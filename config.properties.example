@@ -1,0 +1,12 @@
+# Contoh konfigurasi eksternal FinanceAI (simpan salinannya sebagai config.properties di folder root project).
+# Nilai environment variable Windows (DB_URL, DB_USER, DB_PASSWORD, GEMINI_API_KEY, GEMINI_MODEL)
+# memiliki prioritas lebih tinggi dibandingkan file ini.
+
+# Koneksi MySQL (JDBC)
+db.url=jdbc:mysql://localhost:3306/financeai_pbo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Makassar
+db.user=root
+db.password=GANTI_PASSWORD_MYSQL_ANDA
+
+# Konfigurasi Gemini API (disarankan set GEMINI_API_KEY lewat environment variable)
+gemini.api.key=
+gemini.model=gemini-3.1-flash-lite

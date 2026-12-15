@@ -1,0 +1,8 @@
+target/
+config.properties
+.env
+.idea/
+*.iml
+.vscode/
+.DS_Store
+anti-slop/
