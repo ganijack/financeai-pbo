@@ -35,11 +35,11 @@ public class Pengguna {
         return ROLE_PEMILIK.equals(role);
     }
 
-    public boolean bolehLihatDashboard() {
+    public boolean bolehEditHapusTransaksi() {
         return isPemilik();
     }
 
-    public boolean bolehEditHapusTransaksi() {
+    public boolean bolehKelolaMenu() {
         return isPemilik();
     }
 

@@ -78,10 +78,6 @@ public abstract class Transaksi {
     }
 
     // Factory helper agar pembuatan objek Pemasukan/Pengeluaran konsisten
-    public static Transaksi buat(Integer id, LocalDate tanggal, String jenis, String kategori, BigDecimal nominal, String keterangan) {
-        return buat(id, tanggal, jenis, kategori, nominal, keterangan, "Pemilik Toko");
-    }
-
     public static Transaksi buat(Integer id, LocalDate tanggal, String jenis, String kategori, BigDecimal nominal, String keterangan, String dicatatOleh) {
         String j = normalisasiJenis(jenis);
         if ("PEMASUKAN".equals(j)) {

@@ -37,8 +37,8 @@ Aplikasi memiliki 2 level pengguna yang tersimpan di tabel `pengguna` (password 
 
 | Level User | Username | Password | Hak Akses |
 |------------|----------|----------|-----------|
-| **Pemilik** (`PEMILIK`) | `pemilik` | `pemilik123` | Akses penuh: Tab **Dashboard**, **Catat Transaksi**, dan **Buku Kas** (termasuk **Edit** & **Hapus**). |
-| **Kasir** (`KASIR`) | `kasir` | `kasir123` | Terbatas: Tab **Catat Transaksi** dan **Buku Kas** (hanya lihat & filter, tanpa Dashboard, Edit, maupun Hapus). |
+| **Pemilik** (`PEMILIK`) | `pemilik` | `pemilik123` | Akses penuh: Tab **Catat Transaksi**, **Buku Kas** (termasuk **Edit** & **Hapus**), dan **Kelola Menu** (+ tombol **Tambah Kasir**). |
+| **Kasir** (`KASIR`) | `kasir` | `kasir123` | Terbatas: Tab **Catat Transaksi** dan **Buku Kas** (hanya lihat & filter, tanpa Kelola Menu, Edit, maupun Hapus). |
 
 Setiap transaksi yang disimpan otomatis mencatat nama lengkap pencatatnya pada kolom **Dicatat Oleh**. Akun kasir baru dapat didaftarkan langsung melalui tombol **Daftar Kasir** di layar Login atau tombol **Tambah Kasir** (khusus Pemilik) di bar atas aplikasi.
 
@@ -49,7 +49,7 @@ Setiap transaksi yang disimpan otomatis mencatat nama lengkap pencatatnya pada k
 | 1 | **Abstract Class** | `Transaksi.java` | Menyimpan data umum transaksi (nominal selalu positif) dan method abstrak `dampakKeSaldo()`. |
 | 2 | **Inheritance** | `Pemasukan.java`, `Pengeluaran.java` | Keduanya `extends Transaksi`. |
 | 3 | **Polymorphism** | `Pemasukan.java`, `Pengeluaran.java`, `TransaksiDAO.java` | `Pemasukan.dampakKeSaldo()` mengembalikan `+nominal`, `Pengeluaran.dampakKeSaldo()` mengembalikan `-nominal`, dipanggil melalui referensi `Transaksi` pada `TransaksiDAO.hitungSaldo(...)`. |
-| 4 | **Interface** | `ParserTransaksi.java`, `GeminiParser.java` | `ParserTransaksi` mengubah teks menjadi `DraftTransaksi`; `GeminiParser` mengimplementasikannya dengan Gemini REST API asli. `PanelCatatTransaksi` memakai referensi interface `ParserTransaksi`. |
-| 5 | **GUI (Swing)** | `Main.java`, `PanelDashboard.java`, `PanelCatatTransaksi.java`, `PanelBukuKas.java` | Satu `JFrame` dengan 3 tab: Dashboard, Catat Transaksi, dan Buku Kas (termasuk filter, edit, dan konfirmasi hapus). |
-| 6 | **Thread (`SwingWorker`)** | `PanelCatatTransaksi.java` (`jalankanBacaAi()`) | Memanggil Gemini di background thread, menampilkan `"Sedang membaca transaksi…"`, mencegah klik ganda, update form di `done()`, dan re-enable tombol di `finally`. |
-| 7 | **JDBC** | `DatabaseHelper.java`, `TransaksiDAO.java` | MySQL Connector/J, `PreparedStatement` untuk CRUD & filter, serta `BigDecimal` / `DECIMAL(15, 2)`. |
+| 4 | **Interface** | `ParserTransaksi.java`, `GeminiParser.java` | `ParserTransaksi` (beserta nested `DraftTransaksi`) mengubah teks menjadi draf; `GeminiParser` mengimplementasikannya dengan Gemini REST API asli + konteks daftar menu. `PanelCatatTransaksi` memakai referensi interface `ParserTransaksi`. |
+| 5 | **GUI (Swing)** | `Main.java`, `Theme.java`, `PanelCatatTransaksi.java`, `PanelBukuKas.java`, `PanelMenu.java` | Satu `JFrame` (`Main`, termasuk `DialogLogin`) dengan 3 tab untuk Pemilik (Catat Transaksi, Buku Kas, Kelola Menu) dan 2 tab untuk Kasir. |
+| 6 | **Thread (`SwingWorker`)** | `PanelCatatTransaksi.java`, `PanelBukuKas.java`, `PanelMenu.java` | Memanggil Gemini AI (`jalankanBacaAi()`) dan query MySQL di background thread, menampilkan status loading, mencegah klik ganda, update form di `done()`, dan re-enable tombol di `finally`. |
+| 7 | **JDBC** | `DatabaseHelper.java`, `TransaksiDAO.java` | MySQL Connector/J, `PreparedStatement` untuk CRUD transaksi, menu, dan autentikasi SHA-256 pengguna, serta `BigDecimal` / `DECIMAL(15, 2)`. |
