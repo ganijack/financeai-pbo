@@ -54,7 +54,6 @@ public class Menu {
         }
         return harga.multiply(BigDecimal.valueOf(qty)).setScale(2, RoundingMode.HALF_UP);
     }
-
     @Override
     public String toString() {
         return namaMenu + " (" + Transaksi.formatRupiah(harga) + ")";
